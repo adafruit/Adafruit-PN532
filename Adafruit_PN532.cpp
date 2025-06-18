@@ -27,6 +27,10 @@
 
     @section  HISTORY
 
+    v2.3 - Added begin_without_reset() to allow for wakeup without reset.
+          Practical when the interrupt is used to wakeup the uC from deep sleep
+          and the data should be read without resetting the PN532.
+
     v2.2 - Added startPassiveTargetIDDetection() to start card detection and
             readDetectedPassiveTargetID() to read it, useful when using the
             IRQ pin.
@@ -176,8 +180,31 @@ bool Adafruit_PN532::begin() {
 
 /**************************************************************************/
 /*!
-    @brief  Perform a hardware reset. Requires reset pin to have been provided.
+    @brief  Setups the HW without a reset
+
+    @returns  true if successful, otherwise false
 */
+/**************************************************************************/
+bool Adafruit_PN532::begin_without_reset() {
+  if (spi_dev) {
+    if (!spi_dev->begin()) {
+      return false;
+    }
+  } else if (i2c_dev) {
+    if (!i2c_dev->begin(false)) {
+      return false;
+    }
+  } else if (ser_dev) {
+    ser_dev->begin(115200);
+    while (ser_dev->available())
+      ser_dev->read();
+  } else {
+    return false;
+  }
+  // Do NOT call reset() or SAMConfig()
+  return true;
+}
+
 /**************************************************************************/
 void Adafruit_PN532::reset(void) {
   // see Datasheet p.209, Fig.48 for timings
