@@ -147,6 +147,7 @@ public:
                  TwoWire *theWire = &Wire);              // Hardware I2C
   Adafruit_PN532(uint8_t reset, HardwareSerial *theSer); // Hardware UART
   bool begin(void);
+  bool begin_without_reset(void);
 
   void reset(void);
   void wakeup(void);
