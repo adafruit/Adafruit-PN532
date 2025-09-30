@@ -785,15 +785,17 @@ bool Adafruit_PN532::inListPassiveTarget() {
       if (pn532_packetbuffer[7] != 1) {
 #ifdef PN532DEBUG
         PN532DEBUGPRINT.println(F("Unhandled number of targets inlisted"));
-#endif
         PN532DEBUGPRINT.println(F("Number of tags inlisted:"));
         PN532DEBUGPRINT.println(pn532_packetbuffer[7]);
+#endif
         return false;
       }
 
       _inListedTag = pn532_packetbuffer[8];
+#ifdef PN532DEBUG
       PN532DEBUGPRINT.print(F("Tag number: "));
       PN532DEBUGPRINT.println(_inListedTag);
+#endif
 
       return true;
     } else {
