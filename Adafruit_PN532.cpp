@@ -52,7 +52,7 @@
    uidLen, uint32_t blockNumber, uint8_t keyNumber, uint8_t * keyData) uint8_t
    mifareclassic_ReadDataBlock (uint8_t blockNumber, uint8_t * data) uint8_t
    mifareclassic_WriteDataBlock (uint8_t blockNumber, uint8_t * data)
-         - Added the following Mifare Ultalight functions:
+         - Added the following Mifare Ultralight functions:
              uint8_t mifareultralight_ReadPage (uint8_t page, uint8_t * buffer)
 */
 /**************************************************************************/
@@ -315,8 +315,8 @@ uint32_t Adafruit_PN532::getFirmwareVersion(void) {
     @param  cmdlen    The size of the command in bytes
     @param  timeout   timeout before giving up
 
-    @returns  1 if everything is OK, 0 if timeout occured before an
-              ACK was recieved
+    @returns  1 if everything is OK, 0 if timeout occurred before an
+              ACK was received
 */
 /**************************************************************************/
 // default timeout of one second
@@ -588,7 +588,7 @@ bool Adafruit_PN532::startPassiveTargetIDDetection(uint8_t cardbaudrate) {
 
 /**************************************************************************/
 /*!
-    Reads the ID of the passive target the reader has deteceted.
+    Reads the ID of the passive target the reader has detected.
 
     @param  uid           Pointer to the array that will be populated
                           with the card's UID (up to 7 bytes)
@@ -911,7 +911,7 @@ uint8_t Adafruit_PN532::mifareclassic_AuthenticateBlock(uint8_t *uid,
   // is not good
   if (pn532_packetbuffer[7] != 0x00) {
 #ifdef PN532DEBUG
-    PN532DEBUGPRINT.print(F("Authentification failed: "));
+    PN532DEBUGPRINT.print(F("Authentication failed: "));
     Adafruit_PN532::PrintHexChar(pn532_packetbuffer, 12);
 #endif
     return 0;
