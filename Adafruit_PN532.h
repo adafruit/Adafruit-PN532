@@ -113,7 +113,7 @@
 #define NDEF_URIPREFIX_POP (0x14)          ///< POP
 #define NDEF_URIPREFIX_SIP (0x15)          ///< SIP
 #define NDEF_URIPREFIX_SIPS (0x16)         ///< SIPS
-#define NDEF_URIPREFIX_TFTP (0x17)         ///< TFPT
+#define NDEF_URIPREFIX_TFTP (0x17)         ///< TFTP
 #define NDEF_URIPREFIX_BTSPP (0x18)        ///< BTSPP
 #define NDEF_URIPREFIX_BTL2CAP (0x19)      ///< BTL2CAP
 #define NDEF_URIPREFIX_BTGOEP (0x1A)       ///< BTGOEP
