@@ -1705,7 +1705,7 @@ uint8_t Adafruit_PN532::getDataTarget(uint8_t *cmd, uint8_t *cmdlen) {
 /**************************************************************************/
 uint8_t Adafruit_PN532::setDataTarget(uint8_t *cmd, uint8_t cmdlen) {
   uint8_t length;
-  cmd[0] = 0x8E; //Must!
+  cmd[0] = 0x8E; // Must!
 
   if (!sendCommandCheckAck(cmd, cmdlen))
     return false;
